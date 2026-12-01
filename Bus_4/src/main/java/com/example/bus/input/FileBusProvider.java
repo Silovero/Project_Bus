@@ -28,7 +28,7 @@ public class FileBusProvider implements BusArrayProvider {
             throw new IOException("В файле недостаточно записей: запрошено " + length
                     + ", найдено " + buses.size());
         }
-        return buses.toArray(new Bus[0]);
+        return buses.toArray(Bus[]::new);
     }
 
     private Bus parseLine(String line) {
